@@ -53,11 +53,8 @@ input{width:100%;font:inherit;font-size:18px;border:0;border-radius:12px;padding
       <p>The first and last words are given. Solve the six between them.</p>
       <p>A wrong guess shows one more letter.</p>
       <button class="big" id="today">Today's chain</button>
-      <input id="n1" maxlength="10" placeholder="Player 1" autocomplete="off">
-      <input id="n2" maxlength="10" placeholder="Player 2" autocomplete="off">
-      <button class="big alt" id="go">Two players, one phone</button>
     </div>
-    <p class="note">Prototype of planned modes for Word Chain Reaction.</p>
+    <p class="note">Prototype of a planned mode for Word Chain Reaction.</p>
   </section>
 
   <section class="screen" id="game">
@@ -79,7 +76,7 @@ input{width:100%;font:inherit;font-size:18px;border:0;border-radius:12px;padding
       <button class="big alt" id="share">Share result</button>
       <button class="big" id="again">Play again</button>
     </div>
-    <p class="note">Prototype of planned modes for Word Chain Reaction.</p>
+    <p class="note">Prototype of a planned mode for Word Chain Reaction.</p>
   </section>
 </div>
 <script>
@@ -173,7 +170,6 @@ addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT")return;
   if(e.key==="Backspace")press("DEL");else if(/^[a-z]$/i.test(e.key))press(e.key.toUpperCase());
 });
-$("go").onclick=()=>{solo=false;chain=0;names=[$("n1").value.trim()||"Player 1",$("n2").value.trim()||"Player 2"];newChain()};
 $("today").onclick=()=>{solo=true;names=["You",""];newChain()};
 $("share").onclick=share;
 $("again").onclick=()=>{if(solo)return show("start");chain++;newChain()};
